@@ -1,0 +1,34 @@
+server:
+  applicationConnectors:
+    - type: http
+      port: ${PORT:-3000}
+      bindHost: 0.0.0.0
+  adminConnectors:
+    - type: http
+      port: ${ADMIN_PORT:-0}
+      bindHost: 127.0.0.1
+  requestLog:
+    appenders:
+      - type: console
+        logFormat: '{"timestamp":"%t{yyyy-MM-dd''T''HH:mm:ss.SSSX}","level":"INFO","logger":"http.request","requestId":"%responseHeader{X-Request-ID}","method":"%m","path":"%U","status":%s,"durationMs":%D,"remoteIp":"%h"}%n'
+
+logging:
+  level: INFO
+  loggers:
+    com.template: INFO
+  appenders:
+    - type: console
+      logFormat: '{"timestamp":"%d{yyyy-MM-dd''T''HH:mm:ss.SSSX}","level":"%p","logger":"%c{1}","requestId":"%X{requestId:-}","thread":"%t","message":"%replace(%replace(%m){"[\r\n]+"," "}){"\"","\\\""}"}%n'
+
+swagger:
+  resourcePackage: com.template
+  title: Dropwizard API Template
+  version: 1.0.0
+  description: Production-ready Dropwizard REST API template with Java 21, OpenAPI 3, Validation, and Security Middleware
+  uriPrefix: /
+  includeSwaggerResource: false
+  prettyPrint: true
+  swaggerViewConfiguration:
+    pageTitle: Dropwizard API Docs
+    showApiSelector: false
+    showAuth: true

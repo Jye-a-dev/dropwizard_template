@@ -1,0 +1,28 @@
+{
+  "name": "dropwizard-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-ready Dropwizard REST API template with Java 21, OpenAPI 3, Validation, and Security Middleware",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/run.mjs dev",
+    "build": "node scripts/run.mjs build",
+    "start": "node scripts/run.mjs start",
+    "type-check": "node scripts/run.mjs type-check",
+    "lint": "node scripts/run.mjs lint",
+    "format": "node scripts/run.mjs format",
+    "prepare": "node scripts/run.mjs prepare"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0"
+  },
+  "lint-staged": {
+    "*.java": [
+      "node scripts/run.mjs format",
+      "node scripts/run.mjs lint"
+    ]
+  }
+}

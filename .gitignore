@@ -1,0 +1,41 @@
+# Build & Maven
+target/
+target-ide/
+target-cli/
+*.jar
+*.war
+*.ear
+dependency-reduced-pom.xml
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Node / Husky
+node_modules/
+npm-debug.log*
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+logs/
+
+# Additional build/env guards
+.env.local
+.env.*.local
+build/
+.gradle/
+.bsp/
+.sbt/
+!.env.example
